@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Play Nonograms</title>
+
+        <link href="../styles/stylesheet.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/light.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/dark.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../images/favicon.ico" rel="icon" type="image/x-icon">
+
+        <script defer src="../scripts/classes/puzzleDatabase.js"></script>
+        <script defer src="../scripts/classes/grid.js"></script>
+        <script defer src="../scripts/classes/gridPlay.js"></script>
+        <script defer src="../scripts/classes/hint.js"></script>
+        <script defer src="../scripts/classes/checker.js"></script>
+        <script defer src="../scripts/classes/timer.js"></script>
+        <script defer src="../scripts/pages/play.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <menu class="headerLinks">
+                    <li class="separated">
+                        <a class="selected" href="../pages/play.html" title="Play Nonograms">Play</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/solve.html" title="Solve Nonograms">Solve</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../index.html" title="Home">Home</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/create.html" title="Create Nonograms">Create</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/edit.html" title="Edit Nonograms">Edit</a>
+                    </li>
+                </menu>
+            </nav>
+        </header>
+
+        <div class="leftBar">
+            <noscript>
+                <h3 class="warning">JavaScript is disabled. JavaScript must be enabled to play nonograms.</h3>
+            </noscript>
+            <h3>Play puzzles</h3>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <label for="selectPuzzle">Puzzle</label>
+                    <select aria-label="Select puzzle to solve" id="selectPuzzle" name="selectPuzzle">
+                        <optgroup id="default" label="Default"></optgroup>
+                        <optgroup id="custom" label="Custom"></optgroup>
+                    </select>
+                    <button id="playPuzzle" type="button">Play</button>
+                </div>
+                <span class="note">
+                    Select the puzzle that should be solved. Large puzzles and puzzles containing few painted squares
+                    will usually be harder to solve.
+                </span>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <input checked id="markCrosses" name="markCrosses" type="checkbox">
+                    <label for="markCrosses">Cross solved rows and columns</label>
+                </div>
+                <span class="note">
+                    Automatically crosses off correctly solved rows and columns. Uncheck this if you want to edit the
+                    crosses on a completed row or column, as this option crosses the square again as soon as the
+                    cross is removed.
+                </span>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <input checked id="allowDifferentType" name="allowDifferentType" type="checkbox">
+                    <label for="allowDifferentType">Change only empty squares and squares of same type</label>
+                </div>
+                <span class="note">
+                    Prevents changing a crossed square to a painted square and vice versa, meaning the square must be
+                    marked empty first. Useful when painting/crossing multiple squares, and you don't want to change
+                    the already marked squares.
+                </span>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <input id="useSwitch" name="useSwitch" type="checkbox">
+                    <label for="useSwitch">Use toggle switch for painting with mouse</label>
+                </div>
+                <span class="note">
+                    Paint and cross squares with the toggle switch even when using a mouse. Enable this if your mouse
+                    does not have a right mouse button.
+                </span>
+            </div>
+            <div class="separatedVertically separatedHorizontally">
+                <button class="undo" id="undo" title="Undo last move" type="button"></button>
+                <label class="toggle">
+                    <input checked id="switchPaintType" type="checkbox">
+                    <span class="slider"></span>
+                    <span class="labels" data-off="Cross" data-on="Paint"></span>
+                </label>
+                <span id="timer">Elapsed time: 00:00:00</span>
+            </div>
+            <div class="separatedVertically separatedHorizontally">
+                <button id="checkPuzzle" type="button">Check solution</button>
+                <span class="solveStatus solved" hidden id="solved"></span>
+                <span class="solveStatus noSolution" hidden id="noSolution"></span>
+            </div>
+        </div>
+    </body>
+</html>

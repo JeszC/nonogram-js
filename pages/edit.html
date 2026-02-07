@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Edit Nonograms</title>
+
+        <link href="../styles/stylesheet.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/light.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/dark.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../images/favicon.ico" rel="icon" type="image/x-icon">
+
+        <script defer src="../scripts/classes/puzzleDatabase.js"></script>
+        <script defer src="../scripts/classes/grid.js"></script>
+        <script defer src="../scripts/classes/randomPuzzleGenerator.js"></script>
+        <script defer src="../scripts/pages/edit.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <menu class="headerLinks">
+                    <li class="separated">
+                        <a href="../pages/play.html" title="Play Nonograms">Play</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/solve.html" title="Solve Nonograms">Solve</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../index.html" title="Home">Home</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/create.html" title="Create Nonograms">Create</a>
+                    </li>
+                    <li class="separated">
+                        <a class="selected" href="../pages/edit.html" title="Edit Nonograms">Edit</a>
+                    </li>
+                </menu>
+            </nav>
+        </header>
+
+        <div class="leftBar">
+            <noscript>
+                <h3 class="warning">JavaScript is disabled. JavaScript must be enabled to edit nonograms.</h3>
+            </noscript>
+            <h3>Edit puzzles</h3>
+            <label for="selectPuzzle">Puzzle</label>
+            <select aria-label="Select puzzle" id="selectPuzzle" name="selectPuzzle">
+                <optgroup id="default" label="Default"></optgroup>
+                <optgroup id="custom" label="Custom"></optgroup>
+            </select>
+            <button id="showPuzzle" type="button">Show</button>
+
+            <details>
+                <summary><strong>Add puzzle</strong></summary>
+                <p class="note">
+                    Default puzzles cannot be overwritten, which means that added puzzles that have the same name
+                    (spaces at the start and end are ignored) as any default puzzle will be ignored.
+                </p>
+                <details class="innerDetails">
+                    <summary><strong>By JSON</strong></summary>
+                    <form id="jsonForm">
+                        <p class="note">The added JSON file should have the following keys and values:</p>
+                        <ul class="note">
+                            <li>name: string</li>
+                            <li>rowHints: two-dimensional integer array</li>
+                            <li>columnHints: two-dimensional integer array</li>
+                        </ul>
+                        <p class="note">An example puzzle file:</p>
+                        <pre class="note">
+                            {
+                                &emsp;&emsp;"name": "Dog",
+                                &emsp;&emsp;"rowHints": [ [2], [1, 2], [3] ],
+                                &emsp;&emsp;"columnHints": [ [], [3], [1, 1], [2], [1] ]
+                            }
+                        </pre>
+                        <p>
+                            <label for="file">Puzzles to add</label>
+                            <input accept="application/json,.json" id="file" multiple name="file" type="file">
+                        </p>
+                        <p>
+                            <button type="submit">Add puzzles</button>
+                            <span class="info" id="puzzleCreatedJson"></span>
+                        </p>
+                    </form>
+                </details>
+                <details class="innerDetails">
+                    <summary><strong>Manually</strong></summary>
+                    <span class="note">
+                        Empty rows and columns need to be marked with a zero, not an empty line.
+                    </span>
+                    <form id="formAdd">
+                        <p id="nameParagraph">
+                            <label class="labelName" for="name" id="labelName">Name</label>
+                            <input class="name" id="name" name="name" required type="text">
+                        </p>
+                        <p>
+                            <label class="labelRows" for="rows" id="labelRows">Rows</label>
+                            <input id="rows" max="60" min="1" name="rows" required type="number" value="5">
+                        </p>
+                        <p>
+                            <label class="labelColumns" for="columns" id="labelColumns">Columns</label>
+                            <input id="columns" max="60" min="1" name="columns" required type="number" value="5">
+                        </p>
+                        <p>
+                            <label class="labelRowHints" for="rowHints" id="labelRowHints">Row hints</label>
+                            <textarea class="verticalMiddle" cols="30" id="rowHints" name="rowHints" required
+                                      rows="10"></textarea>
+                        </p>
+                        <p>
+                            <label class="labelColHints" for="colHints" id="labelColHints">Column hints</label>
+                            <textarea class="verticalMiddle" cols="30" id="colHints" name="colHints" required
+                                      rows="10"></textarea>
+                        </p>
+                        <p>
+                            <input checked id="clearForm" name="clearForm" type="checkbox">
+                            <label for="clearForm">Clear form after creating puzzle</label>
+                            <span class="note">
+                                If checked, clears all input fields on the form after adding a puzzle.
+                            </span>
+                        </p>
+                        <p>
+                            <input id="random" name="random" type="checkbox">
+                            <label for="random">Generate random puzzle</label>
+                            <span class="note">Hint boxes will be ignored and random hints will be generated.</span>
+                        </p>
+                        <p hidden id="optionsDifficulty">
+                            <label for="difficulty">Random puzzle difficulty</label>
+                            <br>
+                            <span>Easy</span>
+                            <input class="slider" id="difficulty" list="difficulties" type="range">
+                            <span>Hard</span>
+                            <datalist id="difficulties"></datalist>
+                            <span class="note">
+                                Higher difficulty puzzle likely has less painted squares, meaning the puzzle will be
+                                harder to solve and might have multiple solutions.
+                            </span>
+                        </p>
+                        <p>
+                            <button type="submit">Add puzzle</button>
+                            <span class="info" id="puzzleCreated"></span>
+                        </p>
+                    </form>
+                </details>
+            </details>
+
+            <details>
+                <summary><strong>Edit puzzle</strong></summary>
+                <form id="formEdit">
+                    <span class="note">
+                        Empty rows and columns need to be marked with a zero, not an empty line. Only custom puzzles
+                        can be edited. If the selection box below is empty, it means that no custom puzzles exist,
+                        and you need to add some first.
+                    </span>
+                    <p>
+                        <label class="labelSelectEdit" for="selectPuzzleEdit">Select puzzle</label>
+                        <select aria-label="Select puzzle to edit" id="selectPuzzleEdit"
+                                name="selectPuzzleEdit"></select>
+                    </p>
+                    <p id="nameParagraphEdit">
+                        <label class="labelName" for="nameEdit" id="labelNameEdit">Name</label>
+                        <input class="name" id="nameEdit" name="nameEdit" required type="text">
+                    </p>
+                    <p>
+                        <label class="labelRows" for="rowsEdit" id="labelRowsEdit">Rows</label>
+                        <input id="rowsEdit" max="60" min="1" name="rowsEdit" required type="number" value="5">
+                    </p>
+                    <p>
+                        <label class="labelColumns" for="columnsEdit" id="labelColumnsEdit">Columns</label>
+                        <input id="columnsEdit" max="60" min="1" name="columnsEdit" required type="number" value="5">
+                    </p>
+                    <p>
+                        <label class="labelRowHints" for="rowHintsEdit" id="labelRowHintsEdit">Row hints</label>
+                        <textarea class="verticalMiddle" cols="30" id="rowHintsEdit" name="rowHintsEdit" required
+                                  rows="10"></textarea>
+                    </p>
+                    <p>
+                        <label class="labelColHints" for="colHintsEdit" id="labelColHintsEdit">Column hints</label>
+                        <textarea class="verticalMiddle" cols="30" id="colHintsEdit" name="colHintsEdit" required
+                                  rows="10"></textarea>
+                    </p>
+                    <p>
+                        <button type="submit">Edit puzzle</button>
+                        <span class="info" id="puzzleEdited"></span>
+                    </p>
+                </form>
+            </details>
+
+            <details>
+                <summary><strong>Delete puzzles</strong></summary>
+                <form id="formDelete">
+                    <span class="note">
+                            Only custom puzzles can be deleted. If the selection box below is empty, it means that no
+                            custom puzzles exist, and you need to add some first.
+                    </span>
+                    <label class="listboxLabel" for="delete">Puzzles</label>
+                    <select aria-label="Delete puzzles" class="delete" id="delete" multiple size="10"></select>
+                    <p>
+                        <button type="submit">Delete selected puzzles</button>
+                    </p>
+                    <p>
+                        <button class="restore" hidden id="restore" type="button">Restore deleted puzzles</button>
+                    </p>
+                </form>
+            </details>
+        </div>
+    </body>
+</html>

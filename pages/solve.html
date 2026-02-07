@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Solve Nonograms</title>
+
+        <link href="../styles/stylesheet.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/light.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/dark.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../images/favicon.ico" rel="icon" type="image/x-icon">
+
+        <script defer src="../scripts/classes/puzzleDatabase.js"></script>
+        <script defer src="../scripts/classes/grid.js"></script>
+        <script defer src="../scripts/classes/gridSolve.js"></script>
+        <script defer src="../scripts/classes/backtrackSolver.js"></script>
+        <script defer src="../scripts/classes/lineSolver.js"></script>
+        <script defer src="../scripts/classes/combinedSolver.js"></script>
+        <script defer src="../scripts/classes/timer.js"></script>
+        <script defer src="../scripts/classes/hint.js"></script>
+        <script defer src="../scripts/classes/checker.js"></script>
+        <script defer src="../scripts/pages/solve.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <menu class="headerLinks">
+                    <li class="separated">
+                        <a href="../pages/play.html" title="Play Nonograms">Play</a>
+                    </li>
+                    <li class="separated">
+                        <a class="selected" href="../pages/solve.html" title="Solve Nonograms">Solve</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../index.html" title="Home">Home</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/create.html" title="Create Nonograms">Create</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/edit.html" title="Edit Nonograms">Edit</a>
+                    </li>
+                </menu>
+            </nav>
+        </header>
+
+        <div class="leftBar">
+            <noscript>
+                <h3 class="warning">JavaScript is disabled. JavaScript must be enabled to solve nonograms.</h3>
+            </noscript>
+            <h3>Solve puzzles</h3>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <label for="selectPuzzle">Puzzle</label>
+                    <select aria-label="Select puzzle to solve" id="selectPuzzle" name="selectPuzzle">
+                        <optgroup id="default" label="Default"></optgroup>
+                        <optgroup id="custom" label="Custom"></optgroup>
+                    </select>
+                </div>
+                <span class="note">
+                    Select the puzzle that should be solved. Large puzzles and puzzles containing few painted
+                    squares usually take longer to solve.
+                </span>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <label for="solveMethod">Method</label>
+                    <select aria-label="Select solving method" id="solveMethod" name="solveMethod">
+                        <option id="backtrackMethod" selected>Backtrack solve</option>
+                        <option id="linesolveMethod">Line solve</option>
+                        <option id="combinedMethod">Combined solve</option>
+                    </select>
+                    <button id="solve" type="button">Solve</button>
+                    <button hidden id="cancelSolve" type="button">Cancel</button>
+                </div>
+                <span class="note">Select the method for solving the puzzle.</span>
+                <ul class="note unbulleted">
+                    <li>
+                        <strong>Backtrack solve:</strong>
+                        Uses backtracking to solve the puzzle. Slow, but can find all solutions for any puzzle.
+                    </li>
+                    <li>
+                        <strong>Line solve:</strong>
+                        Uses the row and column hints to solve the puzzle. Efficient, but might not find a complete
+                        solution on its own. It also can't find more than one solution.
+                    </li>
+                    <li>
+                        <strong>Combined solve:</strong>
+                        Uses a combination of backtrack and line solver, combining the speed of the line solver with
+                        the solving capability of the backtrack solver. Like the line solver, it can't find more than
+                        one solution.
+                    </li>
+                </ul>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <input id="findAll" name="findAll" type="checkbox">
+                    <label for="findAll" id="labelFindAll">Find all solutions</label>
+                </div>
+                <span class="note">
+                    Check to find all solutions instead of just the first one. Might slow down solving considerably.
+                    Does not work for line or combined solver.
+                </span>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <input id="updateRealtime" name="updateRealtime" type="checkbox">
+                    <label for="updateRealtime">Update found solutions in real time</label>
+                </div>
+                <span class="note">
+                    Should only be used as a visual tool as this option slows down solving considerably. Works only
+                    when searching for multiple solutions.
+                </span>
+            </div>
+            <div class="separatedVertically">
+                <div class="separatedHorizontally">
+                    <label for="solveTimeout">Timeout</label>
+                    <input class="numberInput" id="solveTimeout" min="1" name="solveTimeout" type="number">
+                    <button id="clearTimeout" type="button">Clear timeout</button>
+                </div>
+                <span class="note">
+                    Time (in seconds) after which the solving process is interrupted. The minimum timeout is one
+                    second, values smaller than this will be rounded up to one second.
+                </span>
+            </div>
+            <div class="separatedVertically solutionInfo" id="solutionInfo">
+                <span id="solutions"></span>
+                <span id="iterations"></span>
+                <span id="timer"></span>
+            </div>
+            <div class="separatedVertically separatedHorizontally">
+                <progress hidden id="progress"></progress>
+                <span class="solveStatus canceled" hidden id="canceled"></span>
+                <label class="solveStatus solving" for="progress" hidden id="solving"></label>
+                <span class="solveStatus solved" hidden id="solved"></span>
+                <span class="solveStatus noSolution" hidden id="noSolution"></span>
+            </div>
+            <div class="separatedVertically separatedHorizontally">
+                <button class="cycleSolution" hidden id="previousSolution" type="button">&#x2190;</button>
+                <button class="cycleSolution" hidden id="nextSolution" type="button">&#x2192;</button>
+                <span class="solutionCounter" hidden id="solutionCounter">Solution</span>
+            </div>
+        </div>
+    </body>
+</html>

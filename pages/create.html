@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Create Nonograms</title>
+
+        <link href="../styles/stylesheet.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/light.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../styles/dark.css" media="all" rel="stylesheet" type="text/css">
+        <link href="../images/favicon.ico" rel="icon" type="image/x-icon">
+
+        <script defer src="../scripts/classes/puzzleDatabase.js"></script>
+        <script defer src="../scripts/classes/grid.js"></script>
+        <script defer src="../scripts/classes/gridCreate.js"></script>
+        <script defer src="../scripts/classes/randomPuzzleGenerator.js"></script>
+        <script defer src="../scripts/pages/create.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <menu class="headerLinks">
+                    <li class="separated">
+                        <a href="../pages/play.html" title="Play Nonograms">Play</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/solve.html" title="Solve Nonograms">Solve</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../index.html" title="Home">Home</a>
+                    </li>
+                    <li class="separated">
+                        <a class="selected" href="../pages/create.html" title="Create Nonograms">Create</a>
+                    </li>
+                    <li class="separated">
+                        <a href="../pages/edit.html" title="Edit Nonograms">Edit</a>
+                    </li>
+                </menu>
+            </nav>
+        </header>
+
+        <div class="leftBar">
+            <noscript>
+                <h3 class="warning">JavaScript is disabled. JavaScript must be enabled to create nonograms.</h3>
+            </noscript>
+            <h3>Create puzzles</h3>
+            <form id="form">
+                <div class="separatedVertically">
+                    <div class="separatedHorizontally">
+                        <label for="rows">Rows</label>
+                        <input class="numberInput" id="rows" max="60" min="1" name="rows" type="number" value="5">
+                        <label for="columns">Columns</label>
+                        <input class="numberInput" id="columns" max="60" min="1" name="columns" type="number" value="5">
+                        <button class="undo" id="undo" title="Undo last move" type="button"></button>
+                    </div>
+                    <span class="note">
+                        The puzzle dimensions. Dividers will be drawn if the rows or columns can reasonably be
+                        divided into equal-sized parts.
+                    </span>
+                </div>
+                <div class="separatedVertically">
+                    <div class="separatedHorizontally">
+                        <span>Puzzle</span>
+                        <button id="drawEmptyPuzzle" type="button">Draw empty</button>
+                        <button id="drawRandomPuzzle" type="button">Draw random</button>
+                    </div>
+                    <span class="note">
+                        Draws a puzzle of the given size. The previous puzzle and all changes made to it will be lost.
+                        The randomly generated puzzle can also be edited manually after it is drawn.
+                    </span>
+                </div>
+                <div class="separatedVertically">
+                    <div class="separatedHorizontally">
+                        <label for="puzzleName">Name</label>
+                        <input class="nameInput" id="puzzleName" name="puzzleName" required>
+                        <button id="createPuzzle" type="submit">Create</button>
+                    </div>
+                    <div id="warningParagraph"></div>
+                    <span class="note">
+                        Give the puzzle a descriptive name. Every puzzle must have a unique name (letter case does
+                        not matter).
+                    </span>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

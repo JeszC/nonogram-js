@@ -1,0 +1,87 @@
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: Canvas;
+        color: CanvasText;
+    }
+
+    nav {
+        background-color: ButtonFace;
+        color: ButtonText;
+    }
+
+    input,
+    textarea,
+    button,
+    select,
+    optgroup,
+    option,
+    .delete:hover,
+    .delete:active {
+        background-color: ButtonFace;
+        color: ButtonText;
+    }
+
+    button,
+    select,
+    .toggle .labels::after {
+        color: CanvasText;
+    }
+
+    select:not(:focus) option:checked {
+        color: HighlightText;
+    }
+
+    input,
+    textarea,
+    button,
+    select,
+    .delete:active,
+    .toggle .slider::before {
+        border-color: ButtonBorder;
+    }
+
+    .dark-square-painted {
+        background-color: CanvasText;
+    }
+
+    .dark-square-empty,
+    .dark-square-painted,
+    .dark-square-crossed {
+        border-color: GrayText;
+    }
+
+    select:not(:focus) option:checked,
+    .toggle .slider {
+        background-color: GrayText;
+    }
+
+    button:hover,
+    select:hover {
+        background-color: AccentColor;
+        color: AccentColorText;
+    }
+
+    button:active,
+    select:active {
+        background-color: AccentColor;
+        color: AccentColorText;
+    }
+
+    input:disabled,
+    textarea:disabled {
+        color: GrayText;
+    }
+
+    .correct,
+    .note {
+        color: GrayText;
+    }
+
+    .cross {
+        background-image: url("../images/cross-dark.png");
+    }
+
+    .undo {
+        background-image: url("../images/undo-dark.webp");
+    }
+}

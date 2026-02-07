@@ -1,0 +1,430 @@
+@media (max-width: 640px) {
+    header {
+        margin-bottom: 2em;
+    }
+
+    .headerLinks {
+        padding: 0.5em;
+        margin: 0;
+        list-style: none;
+    }
+
+    .headerLinks a {
+        padding: 0.5em;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .headerLinks li {
+        font-size: 1em;
+        display: inline-block;
+    }
+}
+
+@media (min-width: 640px) {
+    header {
+        margin-bottom: 3em;
+    }
+
+    .headerLinks {
+        padding: 1em;
+        margin: 0;
+        list-style: none;
+    }
+
+    .headerLinks a {
+        padding: 1em;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .headerLinks li {
+        font-size: 1em;
+        display: inline-block;
+    }
+
+    .grid {
+        padding-top: 1.5em;
+    }
+}
+
+@media (max-width: 900px) {
+    .grid {
+        padding-top: 0.5em;
+        clear: both;
+    }
+}
+
+html {
+    color-scheme: light dark;
+}
+
+li.separated + li:before {
+    content: "| ";
+}
+
+a.selected {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 1000;
+}
+
+legend {
+    font-size: larger;
+}
+
+input {
+    margin: 0;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid;
+}
+
+textarea {
+    resize: vertical;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid;
+}
+
+input[type=range] {
+    width: 16em;
+}
+
+input[type=file] {
+    margin-left: 0.5em;
+}
+
+select {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid;
+}
+
+button {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid;
+    cursor: pointer;
+}
+
+details {
+    border-radius: 8px;
+    margin: 1em 0;
+    border-style: none;
+}
+
+pre {
+    text-align: left;
+    white-space: pre-line;
+}
+
+.headerLinks li a:hover {
+    background-color: AccentColor;
+    color: AccentColorText;
+}
+
+.separatedVertically {
+    margin-bottom: 1em;
+}
+
+.separatedHorizontally {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.verticalMiddle {
+    vertical-align: middle;
+}
+
+.grid {
+    display: grid;
+}
+
+.cross {
+    background-size: contain;
+    min-height: 75%;
+    min-width: 75%;
+}
+
+.square {
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    border: 1px solid;
+    justify-content: center;
+}
+
+.mousehover {
+    border-color: AccentColor !important;
+}
+
+.hint {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0.25em;
+    user-select: none;
+}
+
+.rowHintBorder {
+    border-top: 1px solid AccentColor;
+    border-bottom: 1px solid AccentColor;
+}
+
+.columnHintBorder {
+    border-left: 1px solid AccentColor;
+    border-right: 1px solid AccentColor;
+}
+
+.rowDivider {
+    border-top: 3px solid;
+}
+
+.columnDivider {
+    border-left: 3px solid;
+    padding-top: 2px;
+}
+
+.correct {
+    font-style: italic;
+}
+
+.wrong {
+    font-weight: bold;
+    color: AccentColor;
+}
+
+.solveStatus {
+    border: 2px solid;
+    border-radius: 6px;
+    padding: 3px;
+    margin-left: 0;
+}
+
+.canceled {
+    color: goldenrod;
+}
+
+.solving {
+    color: steelblue;
+}
+
+.solved {
+    color: green;
+}
+
+.noSolution {
+    color: red;
+}
+
+.cycleSolution {
+    padding: 0 1em 0.22em 1em;
+    font-size: 1.3em;
+}
+
+.warning {
+    display: block;
+    font-size: small;
+    color: red;
+    margin-top: 0.5em;
+}
+
+.unbulleted {
+    margin: 1em;
+    padding: 0;
+}
+
+.note {
+    font-size: small;
+    display: block;
+    margin-top: 0.2em;
+}
+
+.solutionInfo {
+    display: grid;
+    white-space: pre;
+}
+
+.info {
+    margin-left: 0.5em;
+    font-size: smaller;
+}
+
+.numberInput {
+    width: 5em;
+}
+
+.nameInput {
+    width: 12em;
+}
+
+.undo {
+    background-size: 24px 24px;
+    height: 26px;
+    width: 26px;
+}
+
+.labelName {
+    padding-right: 3.85em;
+}
+
+.name {
+    width: 18.7em;
+}
+
+.labelRows {
+    padding-right: 4.1em;
+}
+
+.labelColumns {
+    padding-right: 2.7em;
+}
+
+.labelRowHints {
+    padding-right: 2.25em;
+}
+
+.labelColHints {
+    padding-right: 0.83em;
+}
+
+.labelSelectEdit {
+    padding-right: 0.6em;
+}
+
+.regularPage {
+    padding-top: 0.1em;
+}
+
+.leftBar {
+    float: left;
+    width: 26em;
+    margin-right: 3em;
+}
+
+.solutionCounter {
+    margin-left: 0.25em;
+    margin-right: 0.25em;
+}
+
+.delete {
+    min-width: 10em;
+    max-width: 26em;
+    margin-top: 1em;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+.listboxLabel {
+    display: block;
+    margin-top: 1em;
+}
+
+.restore {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: medium;
+}
+
+.restore:hover {
+    text-decoration: underline;
+}
+
+.innerDetails {
+    margin-left: 1em;
+}
+
+.toggle {
+    --width: 80px;
+    --height: calc(var(--width) / 3);
+    position: relative;
+    display: inline-block;
+    width: var(--width);
+    height: var(--height);
+    border-radius: var(--height);
+    cursor: pointer;
+}
+
+.toggle .slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--height);
+}
+
+.toggle .slider::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: calc(var(--height));
+    height: calc(var(--height));
+    background-color: AccentColorText;
+    border: 2px solid;
+    border-radius: calc(var(--height) / 2);
+    transition: all 0.5s ease-in-out;
+}
+
+.toggle .labels {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 12px;
+    font-family: sans-serif;
+    transition: all 0.5s ease-in-out;
+}
+
+.toggle .labels::before {
+    content: attr(data-on);
+    position: absolute;
+    left: 5px;
+    opacity: 0;
+    color: AccentColorText;
+    transition: all 0.5s ease-in-out;
+}
+
+.toggle .labels::after {
+    content: attr(data-off);
+    position: absolute;
+    right: 5px;
+    opacity: 1;
+    transition: all 0.5s ease-in-out;
+}
+
+.toggle input {
+    display: none;
+}
+
+.toggle input:checked ~ .labels::before {
+    opacity: 1;
+}
+
+.toggle input:checked ~ .labels::after {
+    opacity: 0;
+}
+
+.toggle input:checked + .slider {
+    background-color: AccentColor;
+}
+
+.toggle input:checked + .slider::before {
+    transform: translateX(calc(var(--width) - var(--height)));
+}

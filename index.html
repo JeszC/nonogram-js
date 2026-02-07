@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Home</title>
+
+        <link href="./styles/stylesheet.css" media="all" rel="stylesheet" type="text/css">
+        <link href="./styles/light.css" media="all" rel="stylesheet" type="text/css">
+        <link href="./styles/dark.css" media="all" rel="stylesheet" type="text/css">
+        <link href="./images/favicon.ico" rel="icon" type="image/x-icon">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <menu class="headerLinks">
+                    <li class="separated">
+                        <a href="./pages/play.html" title="Play Nonograms">Play</a>
+                    </li>
+                    <li class="separated">
+                        <a href="./pages/solve.html" title="Solve Nonograms">Solve</a>
+                    </li>
+                    <li class="separated">
+                        <a class="selected" href="./index.html" title="Home">Home</a>
+                    </li>
+                    <li class="separated">
+                        <a href="./pages/create.html" title="Create Nonograms">Create</a>
+                    </li>
+                    <li class="separated">
+                        <a href="./pages/edit.html" title="Edit Nonograms">Edit</a>
+                    </li>
+                </menu>
+            </nav>
+        </header>
+
+        <div class="regularPage">
+            <noscript>
+                <h3 class="warning">JavaScript is disabled. JavaScript must be enabled to interact with nonograms.</h3>
+            </noscript>
+            <h1>Nonogram game and solver</h1>
+            <p>Use the links at the top to:</p>
+            <ul>
+                <li>
+                    <strong>Play</strong> default and custom puzzles.
+                </li>
+                <li>
+                    <strong>Solve</strong> default and custom puzzles.
+                </li>
+                <li>
+                    <strong>Create</strong> new puzzles by drawing the shape on a grid.
+                </li>
+                <li>
+                    <strong>Edit</strong> and delete existing puzzles and add new puzzles, either through JSON files or
+                                          by manually adding the hint information.
+                </li>
+            </ul>
+            <p>To play or solve custom puzzles, you need to add them first through the "Create" or "Edit" page.</p>
+        </div>
+    </body>
+</html>
