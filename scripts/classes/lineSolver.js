@@ -65,6 +65,7 @@ class LineSolver {
             this.#crossSquares();
             this.#markFull();
             this.#markCertainAfterCrosses();
+            this.#enumerateLines();
         } while (this.#wasProgressMadeOnLastIteration());
         return [this.#squares];
     }
@@ -1786,7 +1787,7 @@ class LineSolver {
                     gaps.push(gap);
                     gap = [];
                 }
-            } else if (this.#squares[row][i] === 1) {
+            } else {
                 gap = [];
             }
         }
@@ -1827,7 +1828,7 @@ class LineSolver {
                     gaps.push(gap);
                     gap = [];
                 }
-            } else if (this.#squares[i][column] === 1) {
+            } else {
                 gap = [];
             }
         }
@@ -1851,6 +1852,245 @@ class LineSolver {
                 }
             }
         }
+    }
+
+    #enumerateLines() {
+        // Rows: find all valid placements and mark cells that are same in all
+        for (let row = 0; row < this.#rowHints.length; row++) {
+            let current = Array.from(this.#squares[row]);
+            let placements = this.#possibleLinePlacements(current.length, this.#rowHints[row], current);
+            if (placements.length === 0) {
+                continue;
+            }
+            for (let col = 0; col < current.length; col++) {
+                if (this.#squares[row][col] !== 0) {
+                    continue;
+                }
+                let value = placements[0][col];
+                let allSame = true;
+                for (let p = 1; p < placements.length; p++) {
+                    if (placements[p][col] !== value) {
+                        allSame = false;
+                        break;
+                    }
+                }
+                if (allSame) {
+                    this.#squares[row][col] = value;
+                }
+            }
+        }
+
+        // Columns: find all valid placements and mark cells that are same in all
+        for (let col = 0; col < this.#columnHints.length; col++) {
+            let current = [];
+            for (let r = 0; r < this.#squares.length; r++) {
+                current.push(this.#squares[r][col]);
+            }
+            let placements = this.#possibleLinePlacements(current.length, this.#columnHints[col], current);
+            if (placements.length === 0) {
+                continue;
+            }
+            for (let row = 0; row < current.length; row++) {
+                if (this.#squares[row][col] !== 0) {
+                    continue;
+                }
+                let value = placements[0][row];
+                let allSame = true;
+                for (let p = 1; p < placements.length; p++) {
+                    if (placements[p][row] !== value) {
+                        allSame = false;
+                        break;
+                    }
+                }
+                if (allSame) {
+                    this.#squares[row][col] = value;
+                }
+            }
+        }
+    }
+
+    #possibleLinePlacements(length, hint, current) {
+        let numbers = Array.from(hint.getNumbers());
+        let results = [];
+
+        const sumRemaining = (arr, start) => {
+            let sum = 0;
+            for (let i = start; i < arr.length; i++) sum += arr[i];
+            return sum;
+        };
+
+        const isCompatible = (placement) => {
+            for (let i = 0; i < length; i++) {
+                if (current[i] === 1 && placement[i] !== 1) {
+                    return false;
+                }
+                if (current[i] === -1 && placement[i] !== -1) {
+                    return false;
+                }
+            }
+            return true;
+        };
+
+        const backtrack = (pos, hintIdx, placement) => {
+            if (hintIdx === numbers.length) {
+                // Fill remaining with -1 (crosses)
+                for (let i = pos; i < length; i++) {
+                    placement[i] = -1;
+                }
+                if (isCompatible(placement)) {
+                    results.push(placement.slice());
+                }
+                return;
+            }
+
+            let blockLen = numbers[hintIdx];
+            let minNeeded = sumRemaining(numbers, hintIdx) + (numbers.length - hintIdx - 1);
+            let maxStart = length - minNeeded;
+
+            for (let start = pos; start <= maxStart; start++) {
+                let valid = true;
+                // Fill gap before this block
+                for (let i = pos; i < start; i++) {
+                    if (current[i] === 1) {
+                        valid = false;
+                        break;
+                    }
+                    placement[i] = -1;
+                }
+                if (!valid) {
+                    break;
+                }
+
+                // Place the block
+                for (let i = start; i < start + blockLen; i++) {
+                    if (current[i] === -1) {
+                        valid = false;
+                        break;
+                    }
+                    placement[i] = 1;
+                }
+                if (!valid) {
+                    for (let i = pos; i < start + blockLen; i++) {
+                        placement[i] = 0;
+                    }
+                    continue;
+                }
+
+                // Place separator after block if not last
+                if (start + blockLen < length) {
+                    if (current[start + blockLen] === 1) {
+                        for (let i = pos; i < start + blockLen; i++) {
+                            placement[i] = 0;
+                        }
+                        continue;
+                    }
+                    placement[start + blockLen] = -1;
+                }
+
+                backtrack(start + blockLen + 1, hintIdx + 1, placement);
+
+                // Reset for next iteration
+                for (let i = pos; i < start + blockLen && i < length; i++) {
+                    placement[i] = 0;
+                }
+                if (start + blockLen < length) {
+                    placement[start + blockLen] = 0;
+                }
+            }
+        };
+
+        // Special case: no hint numbers
+        if (numbers.length === 0) {
+            let placement = Array(length).fill(-1);
+            if (isCompatible(placement)) {
+                results.push(placement);
+            }
+            return results;
+        }
+
+        let startPlacement = Array(length).fill(0);
+        backtrack(0, 0, startPlacement);
+        return results;
+    }
+
+    #colorSharedSquaresForRow(row, fromLeft, fromRight, blocksLeft, blocksRight, startIndex = 0) {
+        for (let column = 0; column < fromLeft.length; column++) {
+            if (fromLeft[column] === 1 && fromRight[column] === 1) {
+                for (let i = 0; i < blocksLeft.length; i++) {
+                    for (let leftSquare of blocksLeft[i]) {
+                        if (leftSquare.row === row && leftSquare.column === column) {
+                            for (let j = 0; j < blocksRight.length; j++) {
+                                for (let rightSquare of blocksRight[j]) {
+                                    if (rightSquare.row === row && rightSquare.column === column && i === j) {
+                                        this.#squares[row][column + startIndex] = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #colorSharedSquaresForColumn(column, fromLeft, fromRight, blocksLeft, blocksRight, startIndex = 0) {
+        for (let row = 0; row < fromLeft.length; row++) {
+            if (fromLeft[row] === 1 && fromRight[row] === 1) {
+                for (let i = 0; i < blocksLeft.length; i++) {
+                    for (let leftSquare of blocksLeft[i]) {
+                        if (leftSquare.row === row && leftSquare.column === column) {
+                            for (let j = 0; j < blocksRight.length; j++) {
+                                for (let rightSquare of blocksRight[j]) {
+                                    if (rightSquare.row === row && rightSquare.column === column && i === j) {
+                                        this.#squares[row + startIndex][column] = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #formBlocksForRow(row, array, rowHint) {
+        let blocks = [];
+        let block = [];
+        for (let column = 0; column < array.length; column++) {
+            if (array[column] === 1) {
+                block.push({
+                    row,
+                    column
+                });
+            }
+            if (array[column] === 0 || column === array.length - 1) {
+                if (blocks.length < rowHint.getNumbers().length && block.length > 0) {
+                    blocks.push(block);
+                    block = [];
+                }
+            }
+        }
+        return blocks;
+    }
+
+    #formBlocksForColumn(column, array, columnHint) {
+        let blocks = [];
+        let block = [];
+        for (let row = 0; row < array.length; row++) {
+            if (array[row] === 1) {
+                block.push({
+                    row,
+                    column
+                });
+            }
+            if (array[row] === 0 || row === array.length - 1) {
+                if (blocks.length < columnHint.getNumbers().length && block.length > 0) {
+                    blocks.push(block);
+                    block = [];
+                }
+            }
+        }
+        return blocks;
     }
 
     #crossFullRows(row, rowHint) {
@@ -1940,7 +2180,7 @@ class LineSolver {
             }
         }
         if (emptiesRight === columnHint.getNumber(columnHint.getNumbers().length - 1) &&
-            this.#squares[this.#squares.length - emptiesRight] === 1) {
+            this.#squares[this.#squares.length - emptiesRight][column] === 1) {
             let boardHint = new Hint(this.#getPaintedColumnNumbers(column));
             if (boardHint.getNumbers().length > 0) {
                 let lastNumber = boardHint.getNumber(boardHint.getNumbers().length - 1);
@@ -1949,86 +2189,6 @@ class LineSolver {
                 }
             }
         }
-    }
-
-    #colorSharedSquaresForRow(row, fromLeft, fromRight, blocksLeft, blocksRight, startIndex = 0) {
-        for (let column = 0; column < fromLeft.length; column++) {
-            if (fromLeft[column] === 1 && fromRight[column] === 1) {
-                for (let i = 0; i < blocksLeft.length; i++) {
-                    for (let leftSquare of blocksLeft[i]) {
-                        if (leftSquare.row === row && leftSquare.column === column) {
-                            for (let j = 0; j < blocksRight.length; j++) {
-                                for (let rightSquare of blocksRight[j]) {
-                                    if (rightSquare.row === row && rightSquare.column === column && i === j) {
-                                        this.#squares[row][column + startIndex] = 1;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    #colorSharedSquaresForColumn(column, fromLeft, fromRight, blocksLeft, blocksRight, startIndex = 0) {
-        for (let row = 0; row < fromLeft.length; row++) {
-            if (fromLeft[row] === 1 && fromRight[row] === 1) {
-                for (let i = 0; i < blocksLeft.length; i++) {
-                    for (let leftSquare of blocksLeft[i]) {
-                        if (leftSquare.row === row && leftSquare.column === column) {
-                            for (let j = 0; j < blocksRight.length; j++) {
-                                for (let rightSquare of blocksRight[j]) {
-                                    if (rightSquare.row === row && rightSquare.column === column && i === j) {
-                                        this.#squares[row + startIndex][column] = 1;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    #formBlocksForRow(row, array, rowHint) {
-        let blocks = [];
-        let block = [];
-        for (let column = 0; column < array.length; column++) {
-            if (array[column] === 1) {
-                block.push({
-                    row,
-                    column
-                });
-            }
-            if (array[column] === 0 || column === array.length - 1) {
-                if (blocks.length < rowHint.getNumbers().length && block.length > 0) {
-                    blocks.push(block);
-                    block = [];
-                }
-            }
-        }
-        return blocks;
-    }
-
-    #formBlocksForColumn(column, array, columnHint) {
-        let blocks = [];
-        let block = [];
-        for (let row = 0; row < array.length; row++) {
-            if (array[row] === 1) {
-                block.push({
-                    row,
-                    column
-                });
-            }
-            if (array[row] === 0 || row === array.length - 1) {
-                if (blocks.length < columnHint.getNumbers().length && block.length > 0) {
-                    blocks.push(block);
-                    block = [];
-                }
-            }
-        }
-        return blocks;
     }
 
     #fillFromLeft(length, hint) {
@@ -2052,7 +2212,7 @@ class LineSolver {
         let index = length - 1;
         for (let i = hint.getNumbers().length - 1; i >= 0; i--) {
             let number = hint.getNumber(i);
-            for (let i = 0; i < number; i++) {
+            for (let j = 0; j < number; j++) {
                 line[index] = 1;
                 index--;
             }
@@ -2096,7 +2256,7 @@ class LineSolver {
             } else {
                 number = hint.getNumber(hint.getNumbers().length - 1 - i);
             }
-            for (let i = 0; i < number; i++) {
+            for (let j = 0; j < number; j++) {
                 line[index] = 1;
                 index--;
             }
@@ -2191,4 +2351,5 @@ class LineSolver {
             }));
         return types;
     }
+
 }
